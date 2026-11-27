@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "Student modification of an existing PIR alarm idea",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "wokwi-arduino-uno", "id": "uno", "top": 45, "left": 0, "attrs": {}},
+    {"type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -140, "left": 295, "attrs": {"delayTime": "5", "inhibitTime": "1.2"}},
+    {"type": "wokwi-pushbutton", "id": "button1", "top": 275, "left": 345, "attrs": {"color": "blue", "label": "ARM / DISARM"}},
+    {"type": "wokwi-led", "id": "statusLed", "top": -85, "left": -145, "attrs": {"color": "yellow", "label": "ARMED"}},
+    {"type": "wokwi-resistor", "id": "statusR", "top": -15, "left": -130, "attrs": {"value": "220"}},
+    {"type": "wokwi-led", "id": "alarmLed", "top": 20, "left": 400, "attrs": {"color": "red", "label": "MOTION"}},
+    {"type": "wokwi-resistor", "id": "alarmR", "top": 95, "left": 420, "attrs": {"value": "220"}},
+    {"type": "wokwi-buzzer", "id": "bz1", "top": 170, "left": 425, "attrs": {"volume": "0.4"}}
+  ],
+  "connections": [
+    ["pir1:VCC", "uno:5V", "red", []],
+    ["pir1:GND", "uno:GND.1", "black", []],
+    ["pir1:OUT", "uno:2", "green", []],
+    ["button1:1.l", "uno:7", "blue", []],
+    ["button1:2.l", "uno:GND.1", "black", []],
+    ["uno:12", "statusR:1", "orange", []],
+    ["statusR:2", "statusLed:A", "orange", []],
+    ["statusLed:C", "uno:GND.1", "black", []],
+    ["uno:13", "alarmR:1", "red", []],
+    ["alarmR:2", "alarmLed:A", "red", []],
+    ["alarmLed:C", "uno:GND.1", "black", []],
+    ["uno:5", "bz1:2", "purple", []],
+    ["bz1:1", "uno:GND.1", "black", []]
+  ],
+  "dependencies": {}
+}
